@@ -14,6 +14,6 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.0"
   spec.files = Dir["lib/**/*.rb", "README.md"]
   spec.add_dependency "rack", "~> 3.2"
-  spec.add_dependency "relaton", "~> 3.0"
+  spec.add_dependency "relaton", "~> 3.1.24"
   spec.add_development_dependency "rspec"
 end
