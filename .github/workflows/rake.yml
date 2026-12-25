@@ -16,12 +16,22 @@ permissions:
 
 jobs:
   rspec:
-    runs-on: ubuntu-latest
+    # The Ruby matrix the shared generic-rake template runs (3.4 / 4.0 / 4.1);
+    # this repo's workflow is hand-rolled instead of Cimas-synced because of
+    # the contract job below, so the 4.1 leg is declared here. Every leg is
+    # required: a 4.1 failure fails the workflow.
+    name: Test on Ruby ${{ matrix.ruby }} ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        ruby: ["3.4", "4.0", "4.1"]
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - run: bundle exec rspec spec
 
